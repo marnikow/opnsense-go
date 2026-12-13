@@ -20,6 +20,7 @@ import (
 	"github.com/browningluke/opnsense-go/pkg/kea"
 	"github.com/browningluke/opnsense-go/pkg/mdnsrepeater"
 	"github.com/browningluke/opnsense-go/pkg/monit"
+	"github.com/browningluke/opnsense-go/pkg/nodeexporter"
 	"github.com/browningluke/opnsense-go/pkg/openvpn"
 	"github.com/browningluke/opnsense-go/pkg/quagga"
 	"github.com/browningluke/opnsense-go/pkg/radvd"
@@ -50,6 +51,7 @@ type Client interface {
 	Kea() *kea.Controller
 	Mdnsrepeater() *mdnsrepeater.Controller
 	Monit() *monit.Controller
+	Nodeexporter() *nodeexporter.Controller
 	Openvpn() *openvpn.Controller
 	Quagga() *quagga.Controller
 	Radvd() *radvd.Controller
@@ -133,6 +135,10 @@ func (c *client) Mdnsrepeater() *mdnsrepeater.Controller {
 
 func (c *client) Monit() *monit.Controller {
 	return &monit.Controller{Api: c.a}
+}
+
+func (c *client) Nodeexporter() *nodeexporter.Controller {
+	return &nodeexporter.Controller{Api: c.a}
 }
 
 func (c *client) Openvpn() *openvpn.Controller {
